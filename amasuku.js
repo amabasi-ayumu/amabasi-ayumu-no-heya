@@ -9,7 +9,7 @@
 // ※ Steam対応・セキュリティ対策を維持し、携帯向けの開閉UI・ファイル選択を追加。
 // ============================================================================
 
-// まさ検索: セキュリティ改修版
+// セキュリティ改修版
 // 保存キーと画面のCSSクラスは従来のまま維持する。
 // 保存先の名前と読込制限。既存のデータとの互換性のため保存キーは維持する。
 const DB_NAME = 'MasaSearchDB';
@@ -252,22 +252,12 @@ function readPinnedFolders() {
 /**
  * 検索や翻訳結果のWebページを別タブで開く。
  */
-// ============================================================
-// Google検索処理（上部・中央共通）
-// ============================================================
-
-function executeSearch(event) {
-    event.preventDefault();
-
-    const query = event.currentTarget.elements.q.value.trim();
-
-    if (query === "") return;
-
-    const url = "https://www.google.com/search?q="
-        + encodeURIComponent(query);
-
-    window.location.href = url;
+function openInBackground(url) {
+    const safeUrl = normalizeWebUrl(url);
+    if (!safeUrl) return;
+    window.open(safeUrl, '_blank', 'noopener,noreferrer');
 }
+
 
 // ============================================================================
 // 05. IndexedDB：HTMLフォルダーの参照管理
@@ -851,15 +841,12 @@ document.addEventListener('click', attemptGestureRestore);
 document.addEventListener('keydown', attemptGestureRestore);
 // DOMの構築完了後にフォーム・ボタンのイベントを設定し、一覧を描画する。
 // HTML要素のidを変更した場合は、ここにあるgetElementByIdも合わせて変更する。
-
-   // 中央検索
-document.getElementById("search-form")
-    .addEventListener("submit", executeSearch);
-
-// 上部検索
-document.getElementById("header-search-form")
-    .addEventListener("submit", executeSearch);
- 
+document.addEventListener('DOMContentLoaded', async () => {
+    document.getElementById('search-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const query = event.currentTarget.elements.namedItem('q').value;
+        if (query) openInBackground('https://www.google.com/search?q=' + encodeURIComponent(query));
+    });
     document.getElementById('translate-form').addEventListener('submit', event => {
         event.preventDefault();
         const phrase = event.currentTarget.elements.namedItem('text').value;
