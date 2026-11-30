@@ -846,9 +846,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         event.preventDefault();
         const query = event.currentTarget.elements.namedItem('q').value;
         if (query) openInBackground('https://www.google.com/search?q=' + encodeURIComponent(query));
-        
-       
-       
     });
     document.getElementById('translate-form').addEventListener('submit', event => {
         event.preventDefault();
