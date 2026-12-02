@@ -848,8 +848,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         const query = event.currentTarget.elements.namedItem('q').value;
         if (query) openInBackground('https://www.google.com/search?q=' + encodeURIComponent(query));
     });
-
-                                             
+    document.getElementById('search-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const query = event.currentTarget.elements.namedItem('q').value;
+        if (query) openInBackground('https://www.google.com/search?q=' + encodeURIComponent(query));
+    });
+});
+                                                         
     document.getElementById('translate-form').addEventListener('submit', event => {
         event.preventDefault();
         const phrase = event.currentTarget.elements.namedItem('text').value;
