@@ -857,6 +857,13 @@ document.addEventListener('keydown', attemptGestureRestore);
      });
 
  });
+
+
+        document.getElementById('translate-form').addEventListener('submit', event => {
+            event.preventDefault();
+            const phrase = event.currentTarget.elements.namedItem('text').value;
+            if (phrase) openInBackground('https://translate.google.co.jp/?sl=auto&tl=ja&text=' + encodeURIComponent(phrase) + '&op=translate');
+        });
     document.getElementById('select-html-folder-btn').addEventListener('click', selectHtmlFolder);
     document.getElementById('select-html-files-btn').addEventListener('click', () => document.getElementById('html-files-fallback-input').click());
     document.getElementById('html-files-fallback-input').addEventListener('change', importHtmlFiles);
